@@ -3,6 +3,7 @@
 Mac apps by terminalis, for Apple Silicon Macs on macOS 14 or later.
 
 ```sh
+brew install --cask emersio/tap/apix
 brew install --cask emersio/tap/envarso
 brew install --cask emersio/tap/wenpad
 ```
@@ -12,8 +13,8 @@ brew install --cask emersio/tap/wenpad
 The apps are signed ad hoc and not notarized by Apple. Homebrew checks each download against the SHA-256 in its
 cask, and the cask then clears the app's quarantine flag, so macOS opens it without its warning for unnotarized apps.
 
-`brew uninstall --cask <app>` keeps your data. Adding `--zap` also moves it to the Trash, Envarso's library and WenPad's
-unsaved drafts included.
+`brew uninstall --cask <app>` keeps your data. Adding `--zap` also moves it to the Trash, Envarso's library, WenPad's
+unsaved drafts and Apix's AI models included.
 
 ## How it works
 
