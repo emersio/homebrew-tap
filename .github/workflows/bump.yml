@@ -1,0 +1,37 @@
+name: bump
+
+on:
+  workflow_dispatch:
+    inputs:
+      cask: { required: true }
+      version: { required: true }
+      sha256: { required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update the cask
+        env:
+          CASK: ${{ inputs.cask }}
+          VERSION: ${{ inputs.version }}
+          SHA: ${{ inputs.sha256 }}
+        run: |
+          [[ "$CASK" =~ ^[a-z0-9-]+$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Invalid cask, version or sha256"; exit 1; }
+          F="Casks/$CASK.rb"
+          sed -i -E "s/^  version \".*\"/  version \"$VERSION\"/; s/^  sha256 \".*\"/  sha256 \"$SHA\"/" "$F"
+          if ! grep -qxF "  version \"$VERSION\"" "$F" || ! grep -qxF "  sha256 \"$SHA\"" "$F"; then
+            echo "::error::$F was not updated"; exit 1
+          fi
+          if git diff --quiet; then echo "$CASK is already at $VERSION"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "$CASK $VERSION"
+          for _ in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1
