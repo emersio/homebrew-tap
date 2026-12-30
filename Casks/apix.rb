@@ -1,6 +1,6 @@
 cask "apix" do
-  version "1.2.0"
-  sha256 "3f68f0e29ef1c1e3e34a07c338ff63237e16c9e1b2107ca2660243d1f08e099d"
+  version "1.3.0"
+  sha256 "dc2e5979a8f1b8b84e406b714a0aaafd273ad7ed096be6a965a80bc275a6df23"
 
   url "https://github.com/emersio/apix/releases/download/v#{version}/Apix_#{version}_macos.zip"
   name "Apix"
