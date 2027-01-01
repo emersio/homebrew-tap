@@ -1,6 +1,6 @@
 cask "wenpad" do
-  version "1.2.0"
-  sha256 "10ff5c35719cec2cf8337c17f7354d2c49a58561ac29136728acf78cb2becf50"
+  version "1.2.1"
+  sha256 "8e209ae7771cc2df9ea7b426626a7f706ef72c6e1d00f82016c2f6936d3920e7"
 
   url "https://github.com/emersio/wenpad/releases/download/v#{version}/WenPad_#{version}_macos.zip"
   name "WenPad"
