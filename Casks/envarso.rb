@@ -1,6 +1,6 @@
 cask "envarso" do
-  version "2.3.0"
-  sha256 "90fbe657e551508c5edfb1895eec913e777725c402395c94a8da514f00865423"
+  version "2.3.1"
+  sha256 "1c541b297e05aedf4e0ac74d9a130ec971154570b34e7f95c34c3e9e9ea519b2"
 
   url "https://github.com/emersio/envarso/releases/download/v#{version}/Envarso_#{version}_macos.zip"
   name "Envarso"
